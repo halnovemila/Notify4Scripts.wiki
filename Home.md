@@ -5,42 +5,42 @@ Notify4Scripts has two service classes: NotifyService and NotifyServiceCV
 The difference among the two is that NotifyServiceCV supports CustomView notifications and a number of parameters to customize the notification, while NotifyService only support standard basic notification.
 
 PARAMETERS that can be passed to NotifyServiceCV are:
-str_ticker // Optional. text to be displayed on the notification ticker. If not set it will defaul to "Notify4Scripts ticker"
+*str_ticker // Optional. text to be displayed on the notification ticker. If not set it will defaul to "Notify4Scripts ticker"
            // and the notification sound will be played. If set to "" the ticker won't be displayed and no notification
            // sound will be played
 
-str_title // Optional. text to be displayed as notification title.
+*str_title // Optional. text to be displayed as notification title.
           //If not set it will default to "Notify4Scripts Notification Title"
 
-str_content // Optional. text to be displayed as notification content.
+*str_content // Optional. text to be displayed as notification content.
            //If not set it will default to "Notify4Scripts Notification Content"
 
-int_id // Optional. number that identify the notification
+*int_id // Optional. number that identify the notification
 
-hex_tcolor // Optional. Color of title text. Format must be RGB Hex without hash (for example 85b8ff)
+*hex_tcolor // Optional. Color of title text. Format must be RGB Hex without hash (for example 85b8ff)
 
-hex_ccolor // Optional. Color of content text.  Format must be RGB Hex without hash (for example 85b8ff)
+*hex_ccolor // Optional. Color of content text.  Format must be RGB Hex without hash (for example 85b8ff)
 
-float_tsize // Optional. Size of title text in dpi. Format must be float (for example 18.5)
+*float_tsize // Optional. Size of title text in dpi. Format must be float (for example 18.5)
 
-float_csize // Optional. Size of content text in dpi. Format must be float (for example 18.5)
+*float_csize // Optional. Size of content text in dpi. Format must be float (for example 18.5)
 
-b_noicon // Optional. If se to "1" no icon will be displayed inside the notification box
+*b_noicon // Optional. If se to "1" no icon will be displayed inside the notification box
 
-b_notime // Optional. If se to "1" no time will be displayed inside the notification box
+*b_notime // Optional. If se to "1" no time will be displayed inside the notification box
 
-str_viewuri //Optional. Set a URI as View intent of the notification.
+*str_viewuri //Optional. Set a URI as View intent of the notification.
             //The URI will be "displayed" by touching the notification 
 
-str_exec //Optional. Set the commands that will be executed  by touching the notification. See examples below
+*str_exec //Optional. Set the commands that will be executed  by touching the notification. See examples below
 
-b_execdebug // Optional. If set to "1" debig messages will be sent to Log service.
+*b_execdebug // Optional. If set to "1" debig messages will be sent to Log service.
 
-str_staticonuri // NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on status bar
+*str_staticonuri // NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on status bar
 
-str_iconuri // NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on notification box
+*str_iconuri // NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on notification box
 
-int_iconid // Optional. Set the notification icon based on the id number of the available drawable icon resources
+*int_iconid // Optional. Set the notification icon based on the id number of the available drawable icon resources
            // in the app package. Id must be a integer number on the range 0 to 6 as there are 7 drawable available.
            
 EXAMPLES OF USAGE
@@ -61,6 +61,7 @@ EXAMPLES OF USAGE
 **am startservice -e str_exec "su -c \"pm enable com.google.android.apps.maps\"" -e int_id 2 -e str_title "UnFreeze  Maps" -e b_execdebug 1 -n com.hal9k.notify4scripts/.NotifyServiceCV**
 
 //Example of notification activity that "freeze" an app
+
 **am startservice -e str_exec "su -c \"pm disable com.google.android.apps.maps\"" -e int_id 1 -e str_title "Freeze  Maps" -e b_execdebug 1 -n com.hal9k.notify4scripts/.NotifyServiceCV**
 
 pm list packages -d
