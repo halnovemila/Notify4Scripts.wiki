@@ -1,7 +1,7 @@
 # Notify4Scripts
 Sort of wrapper app that allows to call the notification service and build, trigger, customize notifications via shell commands.  
 
-As shell commands can be given to an Android device via adb and adb server can be connected to a device via WiFi network, Notify4Scripts allows to build and display notifications on a target phone, manually and programmatically from a remote computer.
+As shell commands can be given to an Android device via adb and adb server can be connected to a device over WiFi network, Notify4Scripts allows to build and display notifications on a target phone, manually and programmatically from a remote computer.
 
 NOTE: This document was written mainly at the time of the app development (last source code edit was 12 Dec 2014), while testing the app on a Samsung Galaxy Y, running Android Gingerbread 2.3.6  
 The app is been succesfully recently (by 5 Jun 2016) tested on two devices running Android Lollipop and KitKat, rooted with KingRoot.
