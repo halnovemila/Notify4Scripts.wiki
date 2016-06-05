@@ -1,41 +1,41 @@
 # Notify4Scripts
-Sort of wrapper app that allow to call the notification service and build a notification via shell commands
+Sort of wrapper app that allows to call the notification service and build, trigger, customize notifications via shell commands.
 
-Notify4Scripts has two service classes: NotifyService and NotifyServiceCV
+NOTE: This document was written mainly at the time of the app development (last source code edit was 12 Dec 2014), while testing the app on a Samsung Galaxy Y, running Android Gingerbread 2.3.6  
+The app is been succesfully recently (by 5 Jun 2016) tested on two devices running Android Lollipop and KitKat, rooted with KingRoot.
+
+Notify4Scripts has two service classes: NotifyService and NotifyServiceCV  
 The difference among the two is that NotifyServiceCV supports CustomView notifications and a number of parameters to customize the notification, while NotifyService only support standard basic notification.
 The app UI isn't related in any way to the main service and its features.
 
 ## PARAMETERS
-that can be passed to NotifyServiceCV are:
-* **str_ticker** Optional. text to be displayed on the notification ticker. If not set it will defaul to "Notify4Scripts ticker"
-            and the notification sound will be played. If set to "" the ticker won't be displayed and no notification
-            sound will be played
-* **str_title** Optional. text to be displayed as notification title.
-           If not set it will default to "Notify4Scripts Notification Title"
-* **str_content** Optional. text to be displayed as notification content.
-            If not set it will default to "Notify4Scripts Notification Content"
-* **int_id** Optional. number that identify the notification
-* **hex_tcolor** Optional. Color of title text. Format must be RGB Hex without hash (for example 85b8ff)
-* **hex_ccolor** Optional. Color of content text.  Format must be RGB Hex without hash (for example 85b8ff)
-* **float_tsize** Optional. Size of title text in dpi. Format must be float (for example 18.5)
-* **float_csize** Optional. Size of content text in dpi. Format must be float (for example 18.5)
-* **b_noicon** Optional. If se to "1" no icon will be displayed inside the notification box
-* **b_notime** Optional. If se to "1" no time will be displayed inside the notification box
-* **str_viewuri** Optional. Set a URI as View intent of the notification.
-             The URI will be "displayed" by touching the notification 
-* **str_exec** Optional. Set the commands that will be executed  by touching the notification. See examples below
-* **b_execdebug** Optional. If set to "1" debig messages will be sent to Log service.
-* **str_staticonuri** NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on status bar
-* **str_iconuri** NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on notification box
-* **int_iconid** Optional. Set the notification icon based on the id number of the available drawable icon resources
-            in the app package. Id must be a integer number on the range 0 to 6 as there are 7 drawable available.
+that can be passed to NotifyServiceCV are:  
+* **str_ticker** Optional. text to be displayed on the notification ticker. If not set it will defaul to "Notify4Scripts ticker" and the notification sound will be played. If set to "" the ticker won't be displayed and no notification sound will be played  
+* **str_title** Optional. text to be displayed as notification title. If not set it will default to "Notify4Scripts Notification Title"  
+* **str_content** Optional. text to be displayed as notification content. If not set it will default to "Notify4Scripts Notification Content"  
+* **int_id** Optional. number that identify the notification  
+* **hex_tcolor** Optional. Color of title text. Format must be RGB Hex without hash (for example 85b8ff)  
+* **hex_ccolor** Optional. Color of content text.  Format must be RGB Hex without hash (for example 85b8ff)  
+* **float_tsize** Optional. Size of title text in dpi. Format must be float (for example 18.5)  
+* **float_csize** Optional. Size of content text in dpi. Format must be float (for example 18.5)  
+* **b_noicon** Optional. If se to "1" no icon will be displayed inside the notification box  
+* **b_notime** Optional. If se to "1" no time will be displayed inside the notification box  
+* **str_viewuri** Optional. Set a URI as View intent of the notification. The URI will be "displayed" by touching the notification   
+* **str_exec** Optional. Set the commands that will be executed  by touching the notification. See examples below  
+* **b_execdebug** Optional. If set to "1" debig messages will be sent to Log service.  
+* **str_staticonuri** NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on status bar  
+* **str_iconuri** NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on notification box  
+* **int_iconid** Optional. Set the notification icon based on the id number of the available drawable icon resources in the app package. Id must be a integer number on the range 0 to 6 as there are 7 drawable available.  
            
 ## EXAMPLES OF USAGE
 
-I found out that it's very difficult, if not even impossible in some cases, to find informations on which parameters to pass to ActivityManager "am" command in order to have an Android app launched and performing some task as if it is launched by home screen icon
-.The best source I found is actually the system laucher database that is located in the data folder of the launcher app.
-For example in the case of a stock Samsung Galaxy Y the database is located in /data/data/com.sec.android.app.twlauncer/databases/launcher.db
-I've been able to view the database using Root Explorer app embedded SQLite database viewer 
+NOTE: While testing the app on phones running KitKat and Lollipop, no issues have been observed related to the making of the notifications, but execution of notification actions that calls the system shell (/system/bin/sh) may not work. Eventually some additional permissions use have to be declared on the app Manifest.  
+Also make sure that the app is granted root privileges in order to execute actions that make use of "su" command.  
+
+I found out that it's very difficult, if not even impossible in some cases, to find informations on which parameters to pass to ActivityManager "am" command in order to have an Android app launched and performing some task as if it is launched by home screen icon.  
+The best source I found is actually the system launcher database that is located in the data folder of the launcher app.  
+For example in the case of a stock Samsung Galaxy Y the database is located in /data/data/com.sec.android.app.twlauncer/databases/launcher.db  
+I've been able to view the database using Root Explorer app embedded SQLite database viewer   
 
 Example of activity that start the execution of one playlist (same as the home screen music playlist shortcut)
 .The str_exec string begin with a "/system/bin/sh -" command followed by a newline (same a /system/bin/sh -c") because the "am" (Activity Manager) command is part of the Android shell command interpreter and not a separate executable.
@@ -58,10 +58,10 @@ pm list packages -d
 Terminal Emulator (by Jackpal) is invoked as it would if launched from a Terminal Emulator home screen shortcut. 
 The first command that have to be executed by the NotifyService is the shell as the "am" (Activity Manager) command is part of the Android shell command interpreter and not a separate executable.
 shell can be invoked either with "/system/bin/sh -" for a login Shell or with "/system/bin/sh" for a Non-login Shell.
-Commands output redirection works as usual in true shell
-NOTE: as the command string passed to su is nested into the string passed to Terminal Emulator activity that is nested into string passed to Notify4Service there have been the need to use two different way to escape the double quote character " that sets the start and end of the strings:
-the 1st level nested string is been quoted with use of escaped double quote character \"
-the 2nd level nested string is been quoted with use of URL encoding (as the data passed to Terminal Emulator is actually a URI)
+Commands output redirection works as usual in true shell  
+NOTE: as the command string passed to su is nested into the string passed to Terminal Emulator activity that is nested into string passed to Notify4Service there have been the need to use two different ways to escape the double quote character " that sets the start and end of the strings:  
+the 1st level nested string is been quoted with use of escaped double quote character \"  
+the 2nd level nested string is been quoted with use of URL encoding (as the data passed to Terminal Emulator is actually a URI)  
 %22 is equivalent to " 
 
 **am startservice -e str_exec "/system/bin/sh \n am start -a jackpal.androidterm.RUN_SCRIPT -d \"file:#echo; echo Working directory is: ;pwd ; echo; sleep 3 ; echo Hello World! ; echo; sleep 3 ; echo su -c %22busybox ps | grep notify4scripts%22  ;  su -c %22busybox ps | grep notify4scripts%22; echo; sleep 5; su -c %22echo This file is been created by Notify4Script NotifyService by invoking a echo output redirection from a Terminal Emulator window > $EXTERNAL_STORAGE/dummyFile.txt%22 && echo && echo Created $EXTERNAL_STORAGE/dummyFile.txt with text content; echo; sleep 3; echo Closing this Terminal window in 5s... ; echo; sleep 3; echo Bye! :^\) ; echo; sleep 2; exit\" -t text/plain -n jackpal.androidterm/.RemoteInterface" -e int_id 4 -e str_title "Hello World!" -e hex_tcolor "000000" -e float_csize 16 -e str_content "Start Terminal Emulator and run few commands with output redirection" -n com.hal9k.notify4scripts/.NotifyServiceCV**
