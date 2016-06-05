@@ -1,5 +1,7 @@
 # Notify4Scripts
-Sort of wrapper app that allows to call the notification service and build, trigger, customize notifications via shell commands.
+Sort of wrapper app that allows to call the notification service and build, trigger, customize notifications via shell commands.  
+
+As shell commands can be given to an Android device via adb and adb server can be connected to a device via WiFi network, Notify4Scripts allows to build and display notifications on a target phone, manually and programmatically from a remote computer.
 
 NOTE: This document was written mainly at the time of the app development (last source code edit was 12 Dec 2014), while testing the app on a Samsung Galaxy Y, running Android Gingerbread 2.3.6  
 The app is been succesfully recently (by 5 Jun 2016) tested on two devices running Android Lollipop and KitKat, rooted with KingRoot.
@@ -29,9 +31,11 @@ that can be passed to NotifyServiceCV are:
            
 ## EXAMPLES OF USAGE
 
-NOTE: While testing the app on phones running KitKat and Lollipop, no issues have been observed related to the making of the notifications, but execution of notification actions that calls the system shell (/system/bin/sh) may not work. Eventually some additional permissions use have to be declared on the app Manifest.  
+NOTE: Whereas while testing the app on phones running KitKat and Lollipop no issues have been observed related to the making of the notifications, execution of notification actions that calls the system shell (/system/bin/sh) may not work. Eventually some additional permissions use have to be declared on the app Manifest.  
 Also make sure that the app is granted root privileges in order to execute actions that make use of "su" command.  
 
+**The following examples can be executed** directly on the phone device using a Terminal Emulator console or shell script file, or they can be executed **remotely using "adb shell" and connecting the computer adb server to the phone adb over WiFi network** (see here how [http://stackoverflow.com/questions/2604727/how-can-i-connect-to-android-with-adb-over-tcp](http://stackoverflow.com/questions/2604727/how-can-i-connect-to-android-with-adb-over-tcp)).  
+ 
 I found out that it's very difficult, if not even impossible in some cases, to find informations on which parameters to pass to ActivityManager "am" command in order to have an Android app launched and performing some task as if it is launched by home screen icon.  
 The best source I found is actually the system launcher database that is located in the data folder of the launcher app.  
 For example in the case of a stock Samsung Galaxy Y the database is located in /data/data/com.sec.android.app.twlauncer/databases/launcher.db  
