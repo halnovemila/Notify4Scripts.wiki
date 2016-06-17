@@ -28,8 +28,8 @@ that can be passed to NotifyServiceCV are:
 * `str_staticonuri` NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on status bar  
 * `str_iconuri` NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on notification box  
 * `int_iconid` Optional. Set the notification icon based on the id number of the available drawable icon resources in the app package. Id must be a integer number on the range 0 to 6 as there are 7 drawable available. If an invalid value is given, Notify4Script will use the default value of 0.  
-* `b_autocancel` Optional. 
-* `int_cancel` Optional. The Id of the notification that will be "cancelled/removed/cleared" Id must be a integer number. If an invalid value is given, Notify4Script will use the default value of 0. When int_cancel parameter is passed to Notify4Scripts, no matter if the given value is or isn't valid, THE ONLY ACTION PERFORMED will be the cancellation of the notification.  
+* `b_autocancel` Optional. If set to "1" the notification will have the AutoCancel flag set to "true"; that means that the notification will be automatically cancelled/removed/cleared once it's been viewed. Default is "false"
+* `int_cancel` Optional. The Id of the notification that will be "cancelled/removed/cleared". Id must be a integer number. If an invalid value is given, Notify4Script will use the default value of 0. When int_cancel parameter is passed to Notify4Scripts, no matter if the given value is or isn't valid, THE ONLY ACTION PERFORMED will be the cancellation of the notification.  
            
 ## EXAMPLES OF USAGE
 
