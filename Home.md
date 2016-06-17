@@ -8,12 +8,15 @@ The app is been succesfully recently (by 5 Jun 2016) tested on two devices runni
 
 Notify4Scripts has two service classes: NotifyService and NotifyServiceCV  
 The difference among the two is that NotifyServiceCV supports CustomView notifications and a number of parameters to customize the notification, while NotifyService only support standard basic notification.
+The CustomView layout differs from the default layout in that the notification timestamp is placed on the same line of the notification title, that usually doesn't need all the length of the notification box, instead than on the same line of the notification content, which usually is longer and need as much space as possibile; Notify4Scripts CustomView layout is optimized and provide more space for the notification content than the default layout.
+Additionally more space can be gained by removing the notification time stamp as well as the icon.
+NotifyServiceCV will automatically use the CustomView notification layout if any parameter related to the notification appearance (size, colors, enable/disable timestamp/icon title) are passed to the service; otherwise the default standard notification layout will be used.  
 The app UI isn't related in any way to the main service and its features.
 
 ## PARAMETERS
 that can be passed to NotifyServiceCV are:  
 * `str_ticker` Optional. text to be displayed on the notification ticker. If not set it will defaul to "Notify4Scripts ticker" and the notification sound will be played. If set to "" the ticker won't be displayed and no notification sound will be played  
-* `str_title` Optional. text to be displayed as notification title. If not set it will default to "Notify4Scripts Notification Title"  
+* `str_title` Optional. text to be displayed as notification title. If not set it will default to "Notify4Scripts Notification Title". If set to "" the title line will be removed from the layout and the content text box will be expanded to fill all the available space.   
 * `str_content` Optional. text to be displayed as notification content. If not set it will default to "Notify4Scripts Notification Content"  
 * `int_id` Optional. number that identify the notification  
 * `hex_tcolor` Optional. Color of title text. Format must be RGB Hex without hash (for example 85b8ff)  
