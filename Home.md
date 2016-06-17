@@ -22,12 +22,14 @@ that can be passed to NotifyServiceCV are:
 * `float_csize` Optional. Size of content text in dpi. Format must be float (for example 18.5)  
 * `b_noicon` Optional. If se to "1" no icon will be displayed inside the notification box  
 * `b_notime` Optional. If se to "1" no time will be displayed inside the notification box  
-* `str_viewuri` Optional. Set a URI as View intent of the notification. The URI will be "displayed" by touching the notification   
+* `str_viewuri` Optional. Set a URI as View intent of the notification action. By touching the notification the default system action associated to the type of the target URI will be executed.
 * `str_exec` Optional. Set the commands that will be executed  by touching the notification. See examples below  
 * `b_execdebug` Optional. If set to "1" debig messages will be sent to Log service.  
 * `str_staticonuri` NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on status bar  
 * `str_iconuri` NOT WORKING YET. A URI to a drawable resource that will be used as notification icon on notification box  
-* `int_iconid` Optional. Set the notification icon based on the id number of the available drawable icon resources in the app package. Id must be a integer number on the range 0 to 6 as there are 7 drawable available.  
+* `int_iconid` Optional. Set the notification icon based on the id number of the available drawable icon resources in the app package. Id must be a integer number on the range 0 to 6 as there are 7 drawable available. If an invalid value is given, Notify4Script will use the default value of 0.  
+* `b_autocancel` Optional. 
+* `int_cancel` Optional. The Id of the notification that will be "cancelled/removed/cleared" Id must be a integer number. If an invalid value is given, Notify4Script will use the default value of 0. When int_cancel parameter is passed to Notify4Scripts, no matter if the given value is or isn't valid, THE ONLY ACTION PERFORMED will be the cancellation of the notification.  
            
 ## EXAMPLES OF USAGE
 
