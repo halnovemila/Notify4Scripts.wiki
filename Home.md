@@ -7,9 +7,9 @@ NOTE: This document was written mainly at the time of the app development (last 
 The app is been succesfully recently (by 5 Jun 2016) tested on two devices running Android Lollipop and KitKat, rooted with KingRoot.
 
 Notify4Scripts has two service classes: NotifyService and NotifyServiceCV  
-The difference among the two is that NotifyServiceCV supports CustomView notifications and a number of parameters to customize the notification, while NotifyService only support standard basic notification.
-The CustomView layout differs from the default layout in that the notification timestamp is placed on the same line of the notification title, that usually doesn't need all the length of the notification box, instead than on the same line of the notification content, which usually is longer and need as much space as possibile; Notify4Scripts CustomView layout is optimized and provide more space for the notification content than the default layout.
-Additionally more space can be gained by removing the notification time stamp as well as the icon.
+The difference among the two is that NotifyServiceCV supports CustomView notifications and a number of parameters to customize the notification, while NotifyService only support standard basic notification.  
+The CustomView layout differs from the default layout in that the notification timestamp is placed on the same line of the notification title, that usually doesn't need all the length of the notification box, instead than on the same line of the notification content, which usually is longer and need as much space as possibile; Notify4Scripts CustomView layout is optimized and provide more space for the notification content than the default layout.  
+Additionally more space can be gained by removing the notification time stamp as well as the icon.  
 NotifyServiceCV will automatically use the CustomView notification layout if any parameter related to the notification appearance (size, colors, enable/disable timestamp/icon title) are passed to the service; otherwise the default standard notification layout will be used.  
 The app UI isn't related in any way to the main service and its features.
 
