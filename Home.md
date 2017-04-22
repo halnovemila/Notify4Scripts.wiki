@@ -8,23 +8,23 @@ The app is been succesfully recently (by 5 Jun 2016) tested on two devices runni
 
 Notify4Scripts has two service classes: NotifyService and NotifyServiceCV  
 The difference among the two is that NotifyServiceCV supports CustomView notifications and a number of parameters to customize the notification, while NotifyService only support standard basic notification.  
-The CustomView layout differs from the default layout in that the notification timestamp is placed on the same line of the notification title, that usually doesn't need all the length of the notification box, instead than on the same line of the notification content, which usually is longer and need as much space as possibile; Notify4Scripts CustomView layout is optimized and provide more space for the notification content than the default layout.  
-Additionally more space can be gained by removing the notification time stamp as well as the icon.  
-**NotifyServiceCV will automatically use the CustomView notification layout if any parameter related to the notification appearance (size, colors, enable/disable timestamp/icon title) are passed to the service; otherwise the default standard notification layout will be used. ** 
+The CustomView layout differs from the default layout in that the notification timestamp is placed on the same line of the notification title, that usually doesn't need all the length of the notification box, instead than on the same line of the notification content, which usually is longer and need as much space as possibile; Notify4Scripts CustomView layout is optimized and provide more space for the notification content than the default layout. Additional  space can be gained by removing the notification time stamp as well as the icon.
+CustomView layout makes also possible to use the \n newline escape sequence to split the text in multiple lines.  
+**NotifyServiceCV will automatically use the CustomView notification layout if any parameter related to the notification appearance (size, colors, enable/disable timestamp/icon title) are passed to the service; otherwise the default standard notification layout will be used.**  
 The app UI isn't related in any way to the main service and its features.
 
 ## PARAMETERS
 that can be passed to NotifyServiceCV are:  
 * `str_ticker` Optional. text to be displayed on the notification ticker. If not set it will defaul to "Notify4Scripts ticker" and the notification sound will be played. If set to "" the ticker won't be displayed and no notification sound will be played  
-* `str_title` Optional. text to be displayed as notification title. If not set it will default to "Notify4Scripts Notification Title". If set to "" the title line will be removed from the layout and the content text box will be expanded to fill all the available space.   
+* `str_title` Optional. text to be displayed as notification title. If not set it will default to "Notify4Scripts Notification Title". If set to "" CustomView layout will be used, the title line will be removed from the layout and the content text box will be expanded to fill all the available space.   
 * `str_content` Optional. text to be displayed as notification content. If not set it will default to "Notify4Scripts Notification Content"  
 * `int_id` Optional. number that identify the notification  
-* `hex_tcolor` Optional. Color of title text. Format must be RGB Hex without hash (for example 85b8ff)  
-* `hex_ccolor` Optional. Color of content text.  Format must be RGB Hex without hash (for example 85b8ff)  
-* `float_tsize` Optional. Size of title text in dpi. Format must be float (for example 18.5)  
-* `float_csize` Optional. Size of content text in dpi. Format must be float (for example 18.5)  
-* `b_noicon` Optional. If se to "1" no icon will be displayed inside the notification box  
-* `b_notime` Optional. If se to "1" no time will be displayed inside the notification box  
+* `hex_tcolor` Optional. Color of title text. Format must be RGB Hex without hash (for example 85b8ff). CustomView layout will be used  
+* `hex_ccolor` Optional. Color of content text.  Format must be RGB Hex without hash (for example 85b8ff). CustomView layout will be used  
+* `float_tsize` Optional. Size of title text in dpi. Format must be float (for example 18.5). CustomView layout will be used  
+* `float_csize` Optional. Size of content text in dpi. Format must be float (for example 18.5). CustomView layout will be used  
+* `b_noicon` Optional. If se to "1" no icon will be displayed inside the notification box. CustomView layout will be used  
+* `b_notime` Optional. If se to "1" no time will be displayed inside the notification box. CustomView layout will be used  
 * `str_viewuri` Optional. Set a URI as View intent of the notification action. By touching the notification the default system action associated to the type of the target URI will be executed.
 * `str_exec` Optional. Set the commands that will be executed  by touching the notification. See examples below  
 * `b_execdebug` Optional. If set to "1" debug messages will be sent to Log service.  
@@ -88,8 +88,8 @@ Same as the above example, but in this case the shell command is passed to su af
 `am startservice -e str_exec "su \ntouch $EXTERNAL_STORAGE/dummyFile.txt \ntouch /mnt/sdcard/dummyFile2.txt" -e int_id 6 -e str_title "Make a file" -e hex_tcolor "000000"  -e float_csize 16 -e str_content "Create a new empty file in /mnt/sdcard with name dummyFile.txt" -e b_execdebug 1 -n com.hal9k.notify4scripts/.NotifyServiceCV`
   
   
-Execute multiple shell commands separated by a new line marker, and collect the output that is then sent to the Log Cat service.
-Note that when CustomView is enabled (because of any parameter related to the notification appearance passed to the service) it's possible to use the \n newline escape sequence to split the text of both title and content in multiple lines.
+Execute multiple shell commands separated by a new line marker, and collect the output that is then sent to the Log Cat service.  
+Note that **when CustomView is enabled** (because of any parameter related to the notification appearance passed to the service) **it's possible to use the \n newline escape sequence to split the text of both title and content in multiple lines**.  
 `am startservice -e str_exec "su \npm enable com.google.android.apps.maps \necho Google Maps Unfreezed!\n echo Task completed succesfully\necho Have a nice day!" -e int_id 6 -e str_title "Unfreeze Google Maps\nand echo something" -e hex_tcolor "000000"  -e float_csize 16 -e str_content "Test for logging of stderr and stdout streams" -e b_execdebug 1 -n com.hal9k.notify4scripts/.NotifyServiceCV`
   
   
@@ -106,8 +106,8 @@ Send a sms
   
   
 Run a shell script with arguments
-Use of "su -c [command]" instead of "su\n[command]" doesn't work (or it likely might not work) because [command] should be a single parameter, and thus may require quoting.
-//Unfortunately both quoting the [command] parameter as well as passing the paramaters as separate variables does not work consistently across all Android versions.  
+Use of "su -c [command]" instead of "su\n[command]" doesn't work (or it likely might not work) because [command] should be a single parameter, and thus may require quoting.  
+Unfortunately both quoting the [command] parameter as well as passing the paramaters as separate variables does not work consistently across all Android versions.  
 `am startservice -e str_exec "su\n/data/scripts_hal9k/keypad_switch.sh -no_notification_update" -e int_id 4 -e str_content "Touch here to switch keypad type" -e hex_ccolor "85c8ff" -e float_csize 19 -e str_title " " -e float_tsize 12 -e b_notime 1 -e b_noicon 1 -e int_iconid 4 -n com.hal9k.notify4scripts/.NotifyServiceCV`
   
   
