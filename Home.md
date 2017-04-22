@@ -10,7 +10,7 @@ Notify4Scripts has two service classes: NotifyService and NotifyServiceCV
 The difference among the two is that NotifyServiceCV supports CustomView notifications and a number of parameters to customize the notification, while NotifyService only support standard basic notification.  
 The CustomView layout differs from the default layout in that the notification timestamp is placed on the same line of the notification title, that usually doesn't need all the length of the notification box, instead than on the same line of the notification content, which usually is longer and need as much space as possibile; Notify4Scripts CustomView layout is optimized and provide more space for the notification content than the default layout.  
 Additionally more space can be gained by removing the notification time stamp as well as the icon.  
-NotifyServiceCV will automatically use the CustomView notification layout if any parameter related to the notification appearance (size, colors, enable/disable timestamp/icon title) are passed to the service; otherwise the default standard notification layout will be used.  
+**NotifyServiceCV will automatically use the CustomView notification layout if any parameter related to the notification appearance (size, colors, enable/disable timestamp/icon title) are passed to the service; otherwise the default standard notification layout will be used. ** 
 The app UI isn't related in any way to the main service and its features.
 
 ## PARAMETERS
@@ -88,7 +88,8 @@ Same as the above example, but in this case the shell command is passed to su af
 `am startservice -e str_exec "su \ntouch $EXTERNAL_STORAGE/dummyFile.txt \ntouch /mnt/sdcard/dummyFile2.txt" -e int_id 6 -e str_title "Make a file" -e hex_tcolor "000000"  -e float_csize 16 -e str_content "Create a new empty file in /mnt/sdcard with name dummyFile.txt" -e b_execdebug 1 -n com.hal9k.notify4scripts/.NotifyServiceCV`
   
   
-Execute multiple shell commands separated by a new line marker, and collect the output that is then sent to the Log Cat service.  
+Execute multiple shell commands separated by a new line marker, and collect the output that is then sent to the Log Cat service.
+Note that when CustomView is enabled (because of any parameter related to the notification appearance passed to the service) it's possible to use the \n newline escape sequence to split the text of both title and content in multiple lines.
 `am startservice -e str_exec "su \npm enable com.google.android.apps.maps \necho Google Maps Unfreezed!\n echo Task completed succesfully\necho Have a nice day!" -e int_id 6 -e str_title "Unfreeze Google Maps\nand echo something" -e hex_tcolor "000000"  -e float_csize 16 -e str_content "Test for logging of stderr and stdout streams" -e b_execdebug 1 -n com.hal9k.notify4scripts/.NotifyServiceCV`
   
   
@@ -111,7 +112,7 @@ Use of "su -c [command]" instead of "su\n[command]" doesn't work (or it likely m
   
   
 Launching Terminal Emulator and make it start a shell script (dynamic notification content update).
-Having the Terminal Emulator to execute a shell script, instead of having the script executed directly from the notification, allow for automated notification content update.
+Having the Terminal Emulator to execute a shell script, instead of having the script executed directly from the notification, allows for automated notification content update.
 An existing notification can be updated by use of notify4scripts service but said service can't be invoked as action from an existing notification
 because it's the notify4scripts service the one who handle the existing notification and will make the call, so it will end up in a loop,
 having the service invoking itself and that's not allowed.
