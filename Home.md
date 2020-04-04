@@ -4,7 +4,7 @@ Sort of wrapper app that allows to call the notification service and build, trig
 As shell commands can be given to an Android device via adb and adb server can be connected to a device over WiFi network, Notify4Scripts allows to build and display notifications on a target phone, manually and programmatically from a remote computer.
 
 NOTE: This document was written mainly at the time of the app development (last source code edit was 12 Dec 2014), while testing the app on a Samsung Galaxy Y, running Android Gingerbread 2.3.6  
-The app is been succesfully recently (by 5 Jun 2016) tested on two devices running Android Lollipop and KitKat, rooted with KingRoot.
+The app has been succesfully recently (by 5 Jun 2016) tested on two devices running Android Lollipop and KitKat, rooted with KingRoot.
 
 Notify4Scripts has two service classes: NotifyService and NotifyServiceCV  
 The difference among the two is that NotifyServiceCV supports CustomView notifications and a number of parameters to customize the notification, while NotifyService only support standard basic notification.  
@@ -53,7 +53,7 @@ Example of activity that start the execution of one playlist (same as the home s
   
   
 Example of notification activity that "unfreeze" an app.
-Option b_execdebug is been enabled so some debug messages will be sent to Log service  
+Option b_execdebug has been enabled so some debug messages will be sent to Log service  
 `am startservice -e str_exec "su -c \"pm enable com.google.android.apps.maps\"" -e int_id 2 -e str_title "UnFreeze  Maps" -e b_execdebug 1 -n com.hal9k.notify4scripts/.NotifyServiceCV`
   
   
