@@ -70,8 +70,8 @@ The first command that have to be executed by the NotifyService is the shell as 
 shell can be invoked either with "/system/bin/sh -" for a login Shell or with "/system/bin/sh" for a Non-login Shell.
 Commands output redirection works as usual in true shell  
 NOTE: as the command string passed to su is nested into the string passed to Terminal Emulator activity that is nested into string passed to Notify4Service there have been the need to use two different ways to escape the double quote character " that sets the start and end of the strings:  
-the 1st level nested string is been quoted with use of escaped double quote character \"  
-the 2nd level nested string is been quoted with use of URL encoding (as the data passed to Terminal Emulator is actually a URI)  
+the 1st level nested string has been quoted with use of escaped double quote character \"  
+the 2nd level nested string has been quoted with use of URL encoding (as the data passed to Terminal Emulator is actually a URI)  
 %22 is equivalent to "  
 `am startservice -e str_exec "/system/bin/sh \n am start -a jackpal.androidterm.RUN_SCRIPT -d \"file:#echo; echo Working directory is: ;pwd ; echo; sleep 3 ; echo Hello World! ; echo; sleep 3 ; echo su -c %22busybox ps | grep notify4scripts%22  ;  su -c %22busybox ps | grep notify4scripts%22; echo; sleep 5; su -c %22echo This file is been created by Notify4Script NotifyService by invoking a echo output redirection from a Terminal Emulator window > $EXTERNAL_STORAGE/dummyFile.txt%22 && echo && echo Created $EXTERNAL_STORAGE/dummyFile.txt with text content; echo; sleep 3; echo Closing this Terminal window in 5s... ; echo; sleep 3; echo Bye! :^\) ; echo; sleep 2; exit\" -t text/plain -n jackpal.androidterm/.RemoteInterface" -e int_id 4 -e str_title "Hello World!" -e hex_tcolor "000000" -e float_csize 16 -e str_content "Start Terminal Emulator and run few commands with output redirection" -n com.hal9k.notify4scripts/.NotifyServiceCV`
   
