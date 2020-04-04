@@ -114,7 +114,7 @@ Unfortunately both quoting the [command] parameter as well as passing the parama
 Launching Terminal Emulator and make it start a shell script (dynamic notification content update).
 Having the Terminal Emulator to execute a shell script, instead of having the script executed directly from the notification, allows for automated notification content update.
 An existing notification can be updated by use of notify4scripts service but said service can't be invoked as action from an existing notification
-because it's the notify4scripts service the one who handle the existing notification and will make the call, so it will end up in a loop,
+because it's the notify4scripts service the one that handles the existing notification and will make the call, so it will end up in a loop,
 having the service invoking itself and that's not allowed.
 But if the notification launches Terminal Emulator, as it will run on its own indipendent task, the notify4scripts service can be invoked again
 from commands or scripts launched within Terminal Emulator. 
